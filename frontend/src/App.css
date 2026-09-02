@@ -1,0 +1,1849 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7faf7;
+  color: #26352c;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+
+/* =========================================================
+   AUTH PAGE
+========================================================= */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #f8fbf8;
+  padding: 30px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 42px;
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(82, 112, 91, 0.15);
+  position: relative;
+  z-index: 2;
+  border: 1px solid #e6eee7;
+}
+
+.logo-circle {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #dcebdd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.auth-card h1 {
+  text-align: center;
+  margin: 0;
+  font-size: 32px;
+  color: #26352c;
+}
+
+.subtitle {
+  text-align: center;
+  color: #718078;
+  margin: 10px 0 30px;
+  font-size: 15px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card label {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 7px;
+  color: #405047;
+}
+
+.auth-card input {
+  border: 1px solid #dce7de;
+  background: #fbfdfb;
+  padding: 14px 16px;
+  border-radius: 13px;
+  outline: none;
+  margin-bottom: 18px;
+  font-size: 15px;
+  color: #26352c;
+  transition: 0.2s;
+}
+
+.auth-card input:focus {
+  border-color: #91ad96;
+  box-shadow: 0 0 0 4px rgba(145, 173, 150, 0.12);
+}
+
+.primary-btn {
+  border: none;
+  background: #8faa94;
+  color: white;
+  padding: 14px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 5px;
+}
+
+.primary-btn:hover {
+  background: #78977f;
+  transform: translateY(-1px);
+}
+
+.forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+  margin-bottom: 18px;
+  color: #78977f;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: #a0aca4;
+  font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5ebe6;
+}
+
+.google-btn {
+  width: 100%;
+  border: 1px solid #dce7de;
+  background: white;
+  color: #405047;
+  padding: 13px;
+  border-radius: 13px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.google-btn:hover {
+  background: #f7faf7;
+}
+
+.switch-text {
+  text-align: center;
+  margin: 25px 0 0;
+  font-size: 14px;
+  color: #718078;
+}
+
+.switch-text a {
+  color: #718f77;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   AUTH BACKGROUND BUBBLES
+========================================================= */
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: #dcebdd;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.bubble-1 {
+  width: 260px;
+  height: 260px;
+  top: -80px;
+  left: -70px;
+}
+
+.bubble-2 {
+  width: 190px;
+  height: 190px;
+  right: -55px;
+  bottom: 40px;
+  background: #c9ddcd;
+}
+
+.bubble-3 {
+  width: 90px;
+  height: 90px;
+  right: 18%;
+  top: 12%;
+  background: #e3eee4;
+}
+
+
+/* =========================================================
+   AUTH RESPONSIVE
+========================================================= */
+
+@media (max-width: 500px) {
+  .auth-page {
+    padding: 18px;
+  }
+
+  .auth-card {
+    padding: 30px 24px;
+  }
+
+  .auth-card h1 {
+    font-size: 27px;
+  }
+}
+
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+
+.error-message {
+  background: #fceceb;
+  color: #a65353;
+  border: 1px solid #f2d2d0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.success-message {
+  background: #e8f3e9;
+  color: #52705a;
+  border: 1px solid #cfe2d1;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f8fbf8;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 60px;
+}
+
+
+/* =========================================================
+   DASHBOARD HEADER
+   Clean left-aligned layout
+========================================================= */
+
+.dashboard-header {
+  min-height: 175px;
+  padding: 32px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e5eee6;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Left side of header */
+
+.dashboard-header > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* Welcome Back */
+
+.welcome-small {
+  margin: 0 0 6px;
+  color: #78977f;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+
+/* Main heading */
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  color: #26352c;
+}
+
+
+/* Subtitle */
+
+.header-subtitle {
+  color: #718078;
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* Right side */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+
+/* Profile */
+
+.profile-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #dcebdd;
+  color: #52705a;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.profile-btn:hover {
+  background: #cfe2d2;
+  transform: translateY(-1px);
+}
+
+
+/* Logout */
+
+.logout-btn {
+  border: 1px solid #dce7de;
+  background: white;
+  color: #627168;
+  padding: 10px 17px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #f3f8f4;
+  border-color: #cfded1;
+}
+
+
+/* =========================================================
+   DASHBOARD CONTENT
+========================================================= */
+
+.dashboard-content {
+  width: 86%;
+  max-width: 1100px;
+  margin: 40px auto;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Notes topbar */
+
+.notes-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 20px;
+}
+
+.notes-topbar h2 {
+  margin: 0 0 5px;
+  color: #304037;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.notes-topbar span {
+  color: #8a9890;
+  font-size: 13px;
+}
+
+
+/* Add note */
+
+.add-note-btn {
+  border: none;
+  background: #8faa94;
+  color: white;
+  padding: 12px 19px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.add-note-btn span {
+  color: white;
+  font-size: 20px;
+  margin-right: 7px;
+}
+
+.add-note-btn:hover {
+  background: #78977f;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e0e9e1;
+  border-radius: 14px;
+  padding: 13px 17px;
+  margin-bottom: 35px;
+}
+
+.search-box span {
+  font-size: 23px;
+  color: #8aa18f;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  background: transparent;
+  color: #405047;
+}
+
+
+/* =========================================================
+   EMPTY NOTES
+========================================================= */
+
+.empty-notes {
+  min-height: 350px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px dashed #d5e2d7;
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.empty-icon {
+  width: 75px;
+  height: 75px;
+  background: #e3eee4;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 31px;
+  margin-bottom: 18px;
+}
+
+.empty-notes h3 {
+  color: #304037;
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.empty-notes p {
+  color: #7c8a82;
+  max-width: 390px;
+  line-height: 1.6;
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+.empty-btn {
+  width: auto;
+  padding: 13px 20px;
+}
+
+
+/* =========================================================
+   DASHBOARD BUBBLES
+========================================================= */
+
+.dashboard-bubble {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bubble-a {
+  width: 230px;
+  height: 230px;
+  background: #e1eee3;
+  top: 170px;
+  right: -80px;
+}
+
+.bubble-b {
+  width: 150px;
+  height: 150px;
+  background: #d5e7d7;
+  bottom: 50px;
+  left: -55px;
+}
+
+.bubble-c {
+  width: 65px;
+  height: 65px;
+  background: #edf5ee;
+  top: 300px;
+  left: 8%;
+}
+
+
+/* =========================================================
+   NOTE MODAL
+========================================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 58, 47, 0.32);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.note-modal {
+  width: 100%;
+  max-width: 540px;
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 25px 70px rgba(48, 72, 55, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  gap: 20px;
+}
+
+.modal-header h2 {
+  margin: 0 0 5px;
+  color: #304037;
+}
+
+.modal-header p {
+  margin: 0;
+  color: #829087;
+  font-size: 13px;
+}
+
+.close-btn {
+  border: none;
+  background: #eef5ef;
+  color: #627568;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 23px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.note-modal label {
+  display: block;
+  color: #405047;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.note-modal input,
+.note-modal textarea {
+  width: 100%;
+  border: 1px solid #dce7de;
+  background: #fbfdfb;
+  border-radius: 12px;
+  padding: 13px 14px;
+  outline: none;
+  margin-bottom: 18px;
+  font-size: 14px;
+  resize: vertical;
+  color: #405047;
+}
+
+.note-modal input:focus,
+.note-modal textarea:focus {
+  border-color: #91ad96;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.cancel-btn {
+  border: 1px solid #dce7de;
+  background: white;
+  color: #647269;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.save-btn {
+  width: auto;
+  padding: 12px 20px;
+  border: none;
+}
+
+
+/* =========================================================
+   NOTES GRID
+========================================================= */
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.note-card {
+  background: white;
+  border: 1px solid #e2ebe3;
+  border-radius: 22px;
+  padding: 22px;
+  min-height: 220px;
+  max-height: 380px;
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(82, 112, 91, 0.08);
+  transition: 0.2s ease;
+
+  display: flex;
+  flex-direction: column;
+}
+.note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(82, 112, 91, 0.13);
+}
+
+.note-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #e5f0e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.note-actions button {
+  border: none;
+  background: #f5f8f5;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.note-actions button:hover {
+  background: #e6efe7;
+}
+
+.note-card h3 {
+  color: #304037;
+  margin: 20px 0 9px;
+  font-size: 18px;
+}
+
+.note-card p {
+  color: #718078;
+  line-height: 1.6;
+  font-size: 14px;
+  margin: 0;
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-card small {
+  color: #9aa69e;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+
+/* =========================================================
+   PROFILE PAGE
+========================================================= */
+
+.profile-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f7faf7;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+
+/* Profile bubbles */
+
+.profile-bubble {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.profile-bubble-1 {
+  width: 330px;
+  height: 330px;
+  background: #e2eee3;
+  top: -130px;
+  right: -100px;
+}
+
+.profile-bubble-2 {
+  width: 230px;
+  height: 230px;
+  background: #d9e9db;
+  bottom: -100px;
+  left: -80px;
+}
+
+
+/* Profile container */
+
+.profile-container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Back button */
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: white;
+  color: #607568;
+  padding: 11px 17px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 18px rgba(82, 112, 91, 0.07);
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #edf5ee;
+  color: #52705a;
+  transform: translateX(-2px);
+}
+
+
+/* Profile card */
+
+.profile-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e2ebe3;
+  border-radius: 30px;
+  padding: 42px;
+  box-shadow: 0 20px 60px rgba(70, 96, 76, 0.12);
+  text-align: center;
+}
+
+
+/* Profile avatar */
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #dcebdd;
+  border: 7px solid #eef6ef;
+  color: #52705a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 700;
+  box-sizing: border-box;
+  box-shadow: 0 8px 25px rgba(82, 112, 91, 0.12);
+}
+
+.profile-card h1 {
+  margin: 0;
+  color: #2f3f35;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.profile-subtitle {
+  margin: 8px 0 30px;
+  color: #87948c;
+  font-size: 14px;
+}
+
+
+/* Profile details */
+
+.profile-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.detail-item {
+  width: 100%;
+  min-height: 70px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 16px;
+  background: #f9fcf9;
+  border: 1px solid #e5eee6;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.detail-item:hover {
+  background: #f2f8f3;
+  border-color: #d8e6da;
+  transform: translateY(-1px);
+}
+
+.detail-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #e4efe5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.detail-item div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.detail-item small {
+  color: #8b9990;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.detail-item strong {
+  color: #3f5046;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+
+/* Profile logout */
+
+.profile-logout-btn {
+  width: 100%;
+  margin-top: 28px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 14px;
+  background: #8faa94;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 7px 18px rgba(82, 112, 91, 0.12);
+}
+
+.profile-logout-btn:hover {
+  background: #78977f;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(82, 112, 91, 0.17);
+}
+
+.profile-logout-btn:active {
+  transform: translateY(0);
+}
+
+
+/* Profile loading */
+
+.profile-loading {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #708278;
+  font-size: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   SPLASH PAGE
+========================================================= */
+
+.splash-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f7faf7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: splashFadeIn 0.8s ease;
+}
+
+.splash-logo {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 22px;
+  border-radius: 32px;
+  background: #dcebdd;
+  border: 8px solid #eef6ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  box-shadow: 0 15px 40px rgba(82, 112, 91, 0.15);
+}
+
+.splash-content h1 {
+  margin: 0;
+  color: #304037;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.splash-content p {
+  margin: 12px 0 0;
+  color: #7c8b82;
+  font-size: 15px;
+}
+
+.splash-loader {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 30px;
+}
+
+.splash-loader span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8faa94;
+  animation: splashDot 1.2s infinite ease-in-out;
+}
+
+.splash-loader span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.splash-loader span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+
+/* Splash bubbles */
+
+.splash-bubble {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.splash-bubble-1 {
+  width: 360px;
+  height: 360px;
+  background: #e2eee3;
+  top: -150px;
+  right: -100px;
+}
+
+.splash-bubble-2 {
+  width: 270px;
+  height: 270px;
+  background: #d9e9db;
+  bottom: -130px;
+  left: -100px;
+}
+
+.splash-bubble-3 {
+  width: 90px;
+  height: 90px;
+  background: #edf5ee;
+  top: 25%;
+  left: 15%;
+}
+
+
+/* =========================================================
+   RICH TEXT EDITOR
+========================================================= */
+
+.rich-editor {
+  width: 100%;
+  border: 1px solid #dce7de;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #ffffff;
+  margin-bottom: 18px;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 9px 10px;
+  background: #f4f8f4;
+  border-bottom: 1px solid #dce7de;
+}
+
+.editor-toolbar button {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #52645a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editor-toolbar button:hover {
+  background: #e3eee4;
+}
+
+.editor-toolbar button.active {
+  background: #cfe1d1;
+  color: #3f6048;
+}
+
+.editor-toolbar button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 22px;
+  background: #d7e2d8;
+  margin: 0 4px;
+}
+
+.rich-editor .ProseMirror {
+  min-height: 220px;
+  padding: 16px;
+  outline: none;
+  color: #405047;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.rich-editor .ProseMirror p {
+  margin: 0 0 10px;
+}
+
+.rich-editor .ProseMirror h2 {
+  color: #304037;
+  font-size: 22px;
+  margin: 15px 0 10px;
+}
+
+.rich-editor .ProseMirror ul,
+.rich-editor .ProseMirror ol {
+  padding-left: 25px;
+}
+
+.rich-editor .ProseMirror a {
+  color: #718f77;
+  text-decoration: underline;
+}
+
+.rich-editor .ProseMirror strong {
+  font-weight: 700;
+}
+
+.rich-editor .ProseMirror em {
+  font-style: italic;
+}
+
+.rich-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: "Write your thoughts here...";
+  color: #a1ada5;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   NOTE CONTENT
+========================================================= */
+
+.note-content {
+  color: #52645a;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  /* Limit note preview */
+  max-height: 180px;
+  overflow: hidden;
+}
+
+.note-content p {
+  margin: 0 0 8px;
+}
+
+.note-content p:last-child {
+  margin-bottom: 0;
+}
+
+.note-content h1,
+.note-content h2,
+.note-content h3 {
+  color: #304037;
+  text-align: left;
+  margin: 8px 0;
+}
+
+.note-content h1 {
+  font-size: 22px;
+}
+
+.note-content h2 {
+  font-size: 19px;
+}
+
+.note-content h3 {
+  font-size: 17px;
+}
+
+.note-content ul,
+.note-content ol {
+  padding-left: 22px;
+  margin: 8px 0;
+}
+
+.note-content li {
+  margin-bottom: 4px;
+}
+
+.note-content strong {
+  font-weight: 700;
+}
+
+.note-content em {
+  font-style: italic;
+}
+
+.note-content s {
+  text-decoration: line-through;
+}
+
+.note-content a {
+  color: #718f77;
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes splashFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashDot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================================
+   DASHBOARD RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+  .notes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-header {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  /* Dashboard header */
+
+  .dashboard-header {
+    min-height: auto;
+    padding: 28px 6%;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 29px;
+  }
+
+  .welcome-small {
+    font-size: 12px;
+  }
+
+  .header-subtitle {
+    font-size: 13px;
+    max-width: 240px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .profile-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+
+  .logout-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  /* Dashboard content */
+
+  .dashboard-content {
+    width: 90%;
+    margin: 32px auto;
+  }
+
+  .notes-topbar {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .notes-topbar h2 {
+    font-size: 21px;
+  }
+
+  .add-note-btn {
+    white-space: nowrap;
+    padding: 11px 14px;
+  }
+
+  /* Notes */
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Profile */
+
+  .profile-page {
+    padding: 25px 15px;
+  }
+
+  .profile-card {
+    padding: 30px 20px;
+    border-radius: 24px;
+  }
+
+  .profile-avatar {
+    width: 85px;
+    height: 85px;
+    font-size: 29px;
+  }
+
+  .profile-card h1 {
+    font-size: 25px;
+  }
+
+  .detail-item {
+    min-height: 65px;
+    padding: 11px 13px;
+  }
+
+  .detail-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+}
+
+
+/* =========================================================
+   SPLASH RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .splash-logo {
+    width: 90px;
+    height: 90px;
+    font-size: 35px;
+  }
+
+  .splash-content h1 {
+    font-size: 38px;
+  }
+
+  .splash-content p {
+    font-size: 13px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .dashboard-header h1 {
+    font-size: 27px;
+  }
+
+  .notes-topbar {
+    flex-direction: column;
+  }
+
+  .add-note-btn {
+    align-self: flex-start;
+  }
+
+  .note-modal {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+}
+
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
+
+.dashboard-header-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.dashboard-logo {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: #e5f0e6;
+  color: #52705a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 8px 20px rgba(82, 112, 91, 0.08);
+}
+
+.dashboard-header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-header-text h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.welcome-small {
+  margin: 0 0 7px;
+  color: #78977f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   NOTES SECTION
+========================================= */
+
+.notes-title-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.notes-section-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+
+  background: #e5f0e6;
+  color: #52705a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================
+   ADD NOTE BUTTON
+========================================= */
+
+.add-note-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.add-note-btn span {
+  color: white;
+}
+
+
+/* =========================================
+   SEARCH ICON
+========================================= */
+
+.search-box > svg {
+  flex-shrink: 0;
+  color: #7f9986;
+}
+
+
+/* =========================================
+   NOTE ICON
+========================================= */
+
+.note-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  border-radius: 14px;
+
+  background: #e5f0e6;
+  color: #52705a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.2s ease;
+}
+
+.note-card:hover .note-icon {
+  background: #dcebdd;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   NOTE ACTION BUTTONS
+========================================= */
+
+.note-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #68786e;
+
+  transition: all 0.2s ease;
+}
+
+.note-actions button:hover {
+  color: #52705a;
+  transform: translateY(-1px);
+}
+
+.note-actions button:last-child:hover {
+  color: #a65353;
+}
+
+
+/* =========================================
+   EMPTY STATE BUTTON
+========================================= */
+
+.empty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .dashboard-header {
+    padding: 30px 6%;
+  }
+
+  .dashboard-header-left {
+    gap: 14px;
+  }
+
+  .dashboard-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+
+  .dashboard-header-text h1 {
+    font-size: 30px;
+  }
+
+  .welcome-small {
+    font-size: 13px;
+  }
+
+  .header-subtitle {
+    font-size: 13px;
+  }
+
+  .notes-section-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+}
+
+/* =========================================================
+   NOTE EDITOR PAGE
+========================================================= */
+
+.note-editor-page {
+  min-height: 100vh;
+  background: #f8fbf8;
+  padding: 40px 24px 70px;
+  position: relative;
+}
+
+.note-editor-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.note-editor-header {
+  margin-bottom: 25px;
+}
+
+.note-editor-header .back-btn {
+  margin-bottom: 22px;
+}
+
+.note-editor-header h1 {
+  margin: 0;
+  color: #304037;
+  font-size: 34px;
+}
+
+.note-editor-header p {
+  margin: 7px 0 0;
+  color: #829087;
+  font-size: 14px;
+}
+
+.note-editor-card {
+  background: white;
+  border: 1px solid #e2ebe3;
+  border-radius: 25px;
+  padding: 32px;
+  box-shadow: 0 15px 45px rgba(82, 112, 91, 0.09);
+}
+
+.note-editor-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.note-editor-card label {
+  color: #405047;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.note-editor-card input {
+  width: 100%;
+  border: 1px solid #dce7de;
+  background: #fbfdfb;
+  border-radius: 12px;
+  padding: 14px;
+  outline: none;
+  margin-bottom: 22px;
+  font-size: 15px;
+  color: #405047;
+}
+
+.note-editor-card input:focus {
+  border-color: #91ad96;
+  box-shadow: 0 0 0 4px rgba(145, 173, 150, 0.12);
+}
+
+.note-editor-card .rich-editor {
+  margin-bottom: 15px;
+}
+
+.note-editor-card .rich-editor .ProseMirror {
+  min-height: 400px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.note-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #e8eee9;
+}
+
+.note-editor-actions .save-btn {
+  min-width: 120px;
+}
+
+@media (max-width: 650px) {
+  .note-editor-page {
+    padding: 25px 15px 50px;
+  }
+
+  .note-editor-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .note-editor-header h1 {
+    font-size: 28px;
+  }
+
+  .note-editor-actions {
+    flex-direction: column-reverse;
+  }
+
+  .note-editor-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   NOTE EDITOR BUBBLES
+========================================================= */
+
+.note-editor-page {
+  min-height: 100vh;
+  background: #f8fbf8;
+  padding: 40px 24px 70px;
+  position: relative;
+  overflow: hidden;
+}
+
+.note-editor-bubble {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.note-editor-bubble-1 {
+  width: 330px;
+  height: 330px;
+  background: #e2eee3;
+  top: -120px;
+  right: -100px;
+}
+
+.note-editor-bubble-2 {
+  width: 240px;
+  height: 240px;
+  background: #d9e9db;
+  bottom: -100px;
+  left: -80px;
+}
+
+.note-editor-bubble-3 {
+  width: 85px;
+  height: 85px;
+  background: #edf5ee;
+  top: 35%;
+  left: 7%;
+}
+
+.note-editor-bubble-4 {
+  width: 120px;
+  height: 120px;
+  background: #e5f0e6;
+  bottom: 20%;
+  right: 8%;
+}
