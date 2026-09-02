@@ -1,0 +1,211 @@
+.rich-editor {
+  width: 100%;
+  border: 1px solid #dce7de;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #ffffff;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 9px 10px;
+  background: #f4f8f4;
+  border-bottom: 1px solid #dce7de;
+  text-align: left;
+}
+
+.editor-toolbar button {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #52645a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.editor-toolbar button:hover {
+  background: #e3eee4;
+}
+
+.editor-toolbar button.active {
+  background: #cfe1d1;
+  color: #3f6048;
+}
+
+.editor-toolbar button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 22px;
+  background: #d7e2d8;
+  margin: 0 4px;
+}
+
+/* =========================
+   EDITOR AREA
+========================= */
+
+.rich-editor .ProseMirror {
+  min-height: 220px;
+  width: 100%;
+  padding: 16px;
+
+  outline: none;
+
+  color: #405047;
+  background: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+
+  text-align: left;
+}
+
+/* Make sure ALL editor content stays left aligned */
+
+.rich-editor .ProseMirror p,
+.rich-editor .ProseMirror h1,
+.rich-editor .ProseMirror h2,
+.rich-editor .ProseMirror h3,
+.rich-editor .ProseMirror h4,
+.rich-editor .ProseMirror ul,
+.rich-editor .ProseMirror ol {
+  text-align: left;
+}
+
+/* =========================
+   PARAGRAPHS
+========================= */
+
+.rich-editor .ProseMirror p {
+  margin: 0 0 10px;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+.rich-editor .ProseMirror h1 {
+  color: #304037;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 15px 0 12px;
+}
+
+.rich-editor .ProseMirror h2 {
+  color: #304037;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 15px 0 10px;
+}
+
+.rich-editor .ProseMirror h3 {
+  color: #304037;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 12px 0 8px;
+}
+
+/* =========================
+   LISTS
+========================= */
+
+.rich-editor .ProseMirror ul,
+.rich-editor .ProseMirror ol {
+  padding-left: 28px;
+  margin: 8px 0;
+}
+
+.rich-editor .ProseMirror li {
+  margin-bottom: 4px;
+}
+
+/* =========================
+   TEXT FORMATTING
+========================= */
+
+.rich-editor .ProseMirror strong {
+  font-weight: 700;
+}
+
+.rich-editor .ProseMirror em {
+  font-style: italic;
+}
+
+.rich-editor .ProseMirror s {
+  text-decoration: line-through;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.rich-editor .ProseMirror a {
+  color: #718f77;
+  text-decoration: underline;
+}
+
+/* =========================
+   PLACEHOLDER
+========================= */
+
+.rich-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: "Write your thoughts here...";
+  color: #a1ada5;
+
+  float: left;
+  height: 0;
+
+  pointer-events: none;
+}
+
+/* =========================
+   FOCUS
+========================= */
+
+.rich-editor:focus-within {
+  border-color: #91ad96;
+  box-shadow: 0 0 0 4px rgba(145, 173, 150, 0.12);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .editor-toolbar {
+    padding: 8px;
+    gap: 3px;
+  }
+
+  .editor-toolbar button {
+    min-width: 32px;
+    height: 30px;
+    padding: 0 7px;
+  }
+
+  .rich-editor .ProseMirror {
+    min-height: 180px;
+    padding: 14px;
+    font-size: 14px;
+  }
+}
